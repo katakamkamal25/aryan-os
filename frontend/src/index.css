@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 33% 7%;
+    --foreground: 210 40% 98%;
+    --card: 219 39% 13%;
+    --card-foreground: 210 40% 98%;
+    --popover: 219 39% 13%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 187 100% 50%;
+    --primary-foreground: 200 60% 6%;
+    --secondary: 219 30% 20%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 219 30% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 16 100% 56%;
+    --accent-foreground: 16 60% 8%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 217 28% 18%;
+    --input: 217 28% 18%;
+    --ring: 187 100% 50%;
+    --radius: 1rem;
+  }
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Chakra Petch", sans-serif;
+    overflow: hidden;
+  }
+  ::selection {
+    background: rgba(0, 240, 255, 0.28);
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 3px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
