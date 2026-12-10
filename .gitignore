@@ -4,7 +4,13 @@ dist/
 .env
 __pycache__/
 *.pyc
+.pytest_cache/
 .DS_Store
 *.log
+*.db
+*.db-wal
+*.db-shm
+backend/data/
+backend/logs/
 test_reports/
 memory/

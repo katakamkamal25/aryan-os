@@ -1,57 +1,36 @@
-# ARYAN.OS — a 2D talking avatar for your local AI
+# ARYAN.OS — Customizable AI Desktop Companion
 
-Aryan is an animated 2D character (built from a custom character design sheet) who acts
-as the face and voice of **your own local AI** — Ollama or LM Studio running on your
-computer.
+An animated 2D talking AI desktop companion with real-time lip-sync, customizable personas & avatars, persistent SQLite memory, live web search, and commercial-safe multi-engine voice synthesis.
 
-- His mouth animates in sync while he speaks replies out loud (browser text-to-speech).
-- His expression changes with the mood of the reply: smile, laugh, surprised, thinking,
-  angry, tired, determined.
-- He listens: press the mic and talk (browser speech recognition).
-- Everything stays on your machine: the app calls your local AI directly from the
-  browser. No cloud AI, no API keys, no chat data leaving your computer.
+## Key Features
 
-## Run it locally
+- **Customizable Companion Studio:** Switch between 4 starter companions (*Aryan, Nova, Kai, Sage*) or create unlimited custom companions with your own personality prompts, accent colors, and uploaded PNG/JPG/WebP idle & talking avatars.
+- **Any AI Brain:** Works offline with **Ollama** or **LM Studio**, or plug in a BYOK API key for **OpenAI** or **OpenRouter**.
+- **Commercial-Safe Voice Engines:** Local offline Windows SAPI voice, optional local Piper neural TTS, BYOK OpenAI TTS / ElevenLabs, and browser SpeechSynthesis fallback (unofficial `edge-tts` is disabled by default).
+- **Persistent Long-Term Memory & Search:** SQLite (WAL mode) memory manager with in-app viewer/editor + DuckDuckGo/Wikipedia live lookup.
+- **Hardened Single-Port Architecture:** Unified FastAPI/Uvicorn backend on `127.0.0.1:8000` with per-session Bearer token authentication, strict localhost CORS, payload size limits, rate limiting, and rotating file logs.
 
-```bash
-# 1. generate the character sprites (one-time, needs Python + Pillow)
-pip install pillow numpy
-python setup_sprites.py
+## Quick Start
 
-# 2. start the app
-cd frontend
-yarn install
-yarn start        # opens http://localhost:3000
+```powershell
+# 1. Install backend dependencies
+cd aryan-os\backend
+pip install -r requirements.txt
+
+# 2. Build the production frontend
+cd ..\frontend
+npm install
+npm run build
+
+# 3. Launch (from repo root)
+..\..\START_ARYAN_OS.bat
 ```
 
-No backend needed — the frontend talks straight to your local AI server.
+The app opens at `http://127.0.0.1:8000` in standalone desktop app mode.
 
-## Connect your AI (30 seconds)
+## Running Automated Tests
 
-### Ollama
-1. Quit Ollama completely.
-2. Start it with CORS enabled:
-   - macOS / Linux: `OLLAMA_ORIGINS="*" ollama serve`
-   - Windows PowerShell: `$env:OLLAMA_ORIGINS="*"; ollama serve`
-3. In the app: **Settings → TEST LINK**, pick a model, done.
-
-### LM Studio
-1. Open the **Developer** tab → switch **Enable CORS** on → start the server.
-2. In the app: **Settings → provider "LM Studio / OpenAI-compatible" → TEST LINK**.
-
-## No AI yet?
-
-Hit **TEST VOICE** on the stage — Aryan runs a full demo (streaming text, mouth sync,
-expression change) so you can verify voice and animation without any AI installed.
-
-## Repo notes
-
-- The 2D character sprites are generated art, so this repo ships `setup_sprites.py`
-  instead of the PNG binaries: it downloads each pose and converts it to a transparent
-  PNG in `frontend/src/assets/` (requires an internet connection the first time).
-- The FastAPI folder is optional template scaffolding and is not required to run Aryan.
-
-## Stack
-
-React (CRA + Tailwind), browser speechSynthesis + Web Speech API, sprite-swap animation
-on chroma-keyed character art.
+```powershell
+cd aryan-os\backend
+pytest
+```

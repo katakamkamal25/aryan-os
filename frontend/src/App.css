@@ -936,3 +936,521 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ---------- God's Eye View integration ---------- */
+.btn-gev {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #cbd5e1;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: rgba(0, 240, 255, 0.08);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.btn-gev:hover {
+  border-color: rgba(0, 240, 255, 0.65);
+  background: rgba(0, 240, 255, 0.16);
+  color: #ffffff;
+}
+
+.btn-gev.is-active {
+  border-color: #00f0ff;
+  background: rgba(0, 240, 255, 0.22);
+  color: #00f0ff;
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+}
+
+.gev-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  display: inline-block;
+}
+
+.btn-gev.is-active .gev-dot,
+.gev-status.is-live .gev-dot {
+  background: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff;
+}
+
+.main-grid.is-gev-mode {
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 0.85fr);
+}
+
+.stage.stage-gev {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gev-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #050811;
+}
+
+.gev-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(11, 15, 25, 0.92);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+.gev-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #94a3b8;
+}
+
+.gev-status.is-live {
+  color: #00f0ff;
+}
+
+.gev-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gev-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(19, 28, 46, 0.8);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.gev-pill:hover {
+  border-color: #00f0ff;
+  color: #00f0ff;
+}
+
+.gev-pill-close:hover {
+  border-color: #ff5722;
+  color: #ff5722;
+}
+
+.gev-iframe {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #050811;
+}
+
+.gev-avatar-pip {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  width: 196px;
+  padding: 10px 10px 8px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  background: rgba(11, 15, 25, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 6;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.gev-avatar-pip .avatar-wrap {
+  position: relative;
+  inset: auto;
+  width: 120px;
+  height: 146px;
+  flex-shrink: 0;
+}
+
+.gev-avatar-pip .status-line {
+  position: static;
+  font-size: 9px;
+  padding: 3px 8px;
+}
+
+.gev-pip-sub {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #e2e8f0;
+  text-align: center;
+  max-height: 54px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ---------- Aryan's Gang (multi-agent switcher) ---------- */
+.gang-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(11, 15, 25, 0.45);
+  flex-shrink: 0;
+}
+
+.gang-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(19, 28, 46, 0.55);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.gang-pill:hover {
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.gang-pill.is-active {
+  background: rgba(11, 15, 25, 0.9);
+}
+
+.gang-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.gang-auto {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.gang-auto.is-on {
+  border-color: rgba(0, 240, 255, 0.45);
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.stage-agent-badge {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 15, 25, 0.72);
+  backdrop-filter: blur(10px);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #f8fafc;
+}
+
+.stage-agent-role {
+  font-weight: 400;
+  color: #94a3b8;
+  letter-spacing: 0.04em;
+}
+
+.agent-pill-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  background: rgba(11, 15, 25, 0.85);
+}
+
+
+/* ---------- Code Lab (Kareem's compiler & runner panel) ---------- */
+.btn-codelab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #cbd5e1;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: rgba(245, 158, 11, 0.08);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.btn-codelab:hover {
+  border-color: rgba(245, 158, 11, 0.7);
+  background: rgba(245, 158, 11, 0.16);
+  color: #ffffff;
+}
+
+.btn-codelab.is-active {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.22);
+  color: #fbbf24;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+}
+
+.codelab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+  display: inline-block;
+}
+
+.btn-codelab.is-active .codelab-dot,
+.codelab-status.is-live .codelab-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+}
+
+.codelab-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #070b14;
+}
+
+.codelab-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(11, 15, 25, 0.95);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.22);
+  flex-shrink: 0;
+}
+
+.codelab-left,
+.codelab-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.codelab-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #94a3b8;
+}
+
+.codelab-status.is-live {
+  color: #fbbf24;
+}
+
+.codelab-select {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #f8fafc;
+  background: rgba(19, 28, 46, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 4px 10px;
+  outline: none;
+}
+
+.codelab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(19, 28, 46, 0.85);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.codelab-btn:hover:not(:disabled) {
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+
+.codelab-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.codelab-btn-run {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.codelab-btn-run:hover:not(:disabled) {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.25);
+  color: #bbf7d0;
+}
+
+.codelab-btn-fix {
+  border-color: rgba(245, 158, 11, 0.6);
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.codelab-btn-close:hover {
+  border-color: #ff5722;
+  color: #ff5722;
+}
+
+.codelab-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1.35fr) minmax(130px, 0.75fr);
+}
+
+.codelab-editor {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 14px 16px;
+  background: #060911;
+  color: #e2e8f0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.codelab-console {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #04070e;
+}
+
+.codelab-console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.codelab-meta.is-ok {
+  color: #4ade80;
+}
+
+.codelab-meta.is-err {
+  color: #f87171;
+}
+
+.codelab-output {
+  flex: 1;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.codelab-placeholder {
+  color: #475569;
+}
+
+.out-stdout {
+  color: #e2e8f0;
+}
+
+.out-stderr {
+  color: #f87171;
+}
+
+.gang-modes {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.gang-auto.is-huddle {
+  border-color: rgba(168, 85, 247, 0.65);
+  color: #c084fc;
+  background: rgba(168, 85, 247, 0.16);
+}

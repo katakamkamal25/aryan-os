@@ -1,33 +1,81 @@
 import { useEffect, useState } from "react";
-import neutral from "../assets/aryan_neutral.png";
-import talkOpen from "../assets/aryan_talk_open.png";
-import smile from "../assets/aryan_smile.png";
-import smileOpen from "../assets/aryan_smile_open.png";
-import laugh from "../assets/aryan_laugh.png";
-import surprised from "../assets/aryan_surprised.png";
-import thinking from "../assets/aryan_thinking.png";
-import angry from "../assets/aryan_angry.png";
-import tired from "../assets/aryan_tired.png";
-import determined from "../assets/aryan_determined.png";
+import { apiUrl } from "@/lib/api";
 
-const SPRITES = { neutral, smile, laugh, surprised, thinking, angry, tired, determined };
-const OPEN_VARIANTS = { neutral: talkOpen, smile: smileOpen, surprised: talkOpen, thinking: talkOpen, angry: talkOpen, tired: talkOpen, determined: talkOpen };
+const spriteContext = require.context("../assets", true, /aryan_[a-z_]+\.png$/);
 
-export default function AryanAvatar({ status, expression }) {
-  const [mouthOpen, setMouthOpen] = useState(false);
+function loadSet(prefix) {
+  const get = (name) => {
+    const key = prefix ? `./${prefix}/${name}.png` : `./${name}.png`;
+    try {
+      return spriteContext(key);
+    } catch {
+      return spriteContext(`./${name}.png`);
+    }
+  };
+  const neutral = get("aryan_neutral");
+  const talkOpen = get("aryan_talk_open");
+  const smile = get("aryan_smile");
+  const smileOpen = get("aryan_smile_open");
+  const laugh = get("aryan_laugh");
+  const surprised = get("aryan_surprised");
+  const thinking = get("aryan_thinking");
+  const angry = get("aryan_angry");
+  const tired = get("aryan_tired");
+  const determined = get("aryan_determined");
+
+  return {
+    sprites: { neutral, smile, laugh, surprised, thinking, angry, tired, determined },
+    openVariants: {
+      neutral: talkOpen,
+      smile: smileOpen,
+      laugh: smileOpen,
+      surprised: talkOpen,
+      thinking: talkOpen,
+      angry: talkOpen,
+      tired: talkOpen,
+      determined: talkOpen,
+    },
+  };
+}
+
+const SPRITE_PACKS = {
+  aryan: loadSet(""),
+  bhushan: loadSet("bhushan"),
+  kareem: loadSet("kareem"),
+  antony: loadSet("antony"),
+};
+
+export default function AryanAvatar({ status, expression, companion, mouthLevel = null }) {
+  const [fallbackOpen, setFallbackOpen] = useState(false);
+  const speaking = status === "speaking";
+  const hasLiveAudio = speaking && typeof mouthLevel === "number";
 
   useEffect(() => {
-    if (status !== "speaking") {
-      setMouthOpen(false);
+    if (!speaking || hasLiveAudio) {
+      setFallbackOpen(false);
       return;
     }
-    const id = setInterval(() => setMouthOpen((o) => !o), 130);
+    const id = setInterval(() => setFallbackOpen((o) => !o), 130);
     return () => clearInterval(id);
-  }, [status]);
+  }, [speaking, hasLiveAudio]);
 
-  const closed = SPRITES[expression] || neutral;
-  const openSrc = OPEN_VARIANTS[expression] || talkOpen;
-  const speaking = status === "speaking";
+  const customIdle = companion?.avatarIdle ? apiUrl(companion.avatarIdle) : "";
+  const customTalk = companion?.avatarTalk ? apiUrl(companion.avatarTalk) : customIdle;
+
+  const packKey = companion?.spritePack || "aryan";
+  const set = SPRITE_PACKS[packKey] || SPRITE_PACKS.aryan;
+  const closed = customIdle || set.sprites[expression] || set.sprites.neutral;
+  const openSrc = customIdle ? customTalk : set.openVariants[expression] || set.openVariants.neutral;
+
+  const mouthOpacity = !speaking
+    ? 0
+    : hasLiveAudio
+      ? mouthLevel > 0.06
+        ? Math.min(1, mouthLevel * 1.35)
+        : 0
+      : fallbackOpen
+        ? 1
+        : 0;
 
   return (
     <div className="avatar-wrap" data-testid="aryan-avatar">
@@ -37,14 +85,23 @@ export default function AryanAvatar({ status, expression }) {
             speaking && expression !== "laugh" ? "talk-nod" : ""
           }`}
         >
-          <img key={expression} src={closed} className="avatar-img" alt="Aryan, your local AI avatar" draggable={false} />
           <img
-            src={openSrc}
-            className={`avatar-img avatar-mouth ${speaking && mouthOpen ? "is-on" : ""}`}
-            alt=""
-            aria-hidden
+            key={`${companion?.id || "aryan"}-${expression}-${customIdle}`}
+            src={closed}
+            className="avatar-img"
+            alt={`${companion?.name || "Companion"} avatar`}
             draggable={false}
           />
+          {openSrc && openSrc !== closed ? (
+            <img
+              src={openSrc}
+              className="avatar-img avatar-mouth"
+              style={{ opacity: mouthOpacity }}
+              alt=""
+              aria-hidden
+              draggable={false}
+            />
+          ) : null}
         </div>
       </div>
     </div>

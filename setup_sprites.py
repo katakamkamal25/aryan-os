@@ -44,6 +44,8 @@ def key_out(raw: bytes) -> Image.Image:
     am = Image.fromarray(alpha, "L").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.0))
     rgba = img.convert("RGBA"); rgba.putalpha(am)
     ys, xs = np.where(np.array(am) > 10)
+    if len(xs) == 0 or len(ys) == 0:
+        return rgba
     pad = 14
     box = (max(xs.min() - pad, 0), max(ys.min() - pad, 0), min(xs.max() + pad, w), min(ys.max() + pad, h))
     return rgba.crop(box)
@@ -51,7 +53,8 @@ def key_out(raw: bytes) -> Image.Image:
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, url in SPRITES.items():
-        raw = urllib.request.urlopen(url, timeout=120).read()
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        raw = urllib.request.urlopen(req, timeout=120).read()
         sprite = key_out(raw)
         path = os.path.join(OUT, f"{name}.png")
         sprite.save(path)
